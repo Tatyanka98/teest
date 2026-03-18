@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style.css">
+    <title>Stellar Clicke</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div id="page-home" class="page active">
+        <div class="header">
+            <h1>🌟Stellar Clicke🌟</h1>
+        </div>
+        
+        <div class="balance-display">
+            <span class="stars-icon">⭐</span>
+            <span id="balance">0</span>
+        </div>
+        
+        <div class="energy-bar">
+            <div class="energy-fill" id="energy-fill" style="width: 100%"></div>
+            <div class="energy-text">⚡ <span id="energy">100</span>/<span id="max-energy">100</span></div>
+        </div>
+        
+        <div class="clicker-container" id="clicker_imgs">
+            <div class="clicker-button" id="clicker">⭐</div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>💪 Сила тапа</h3>
+                <p id="tap-power">1</p>
+            </div>
+            <div class="stat-card">
+                <h3>📈 Пассивный доход</h3>
+                <p id="passive-income">0/s</p>
+            </div>
+        </div>
+        
+        <div class="x2-timer" id="x2-timer">
+            <h3>🚀 x2 через: <span id="x2-countdown">10:00</span></h3>
+            <p>Длительность: 1 минута</p>
+        </div>
+    </div>
+    
+    <div id="page-upgrades" class="page">
+        <div class="header">
+            <h1>🌟Stellar Clicke🌟</h1>
+        </div>
+        
+        <div class="section-title">🚀 Космические улучшения</div>
+        
+        <div class="balance-display">
+            <span>Ваш баланс: </span>
+            <span id="balance-upgrades" style="font-size: 28px; font-weight: bold; color: #ffd700;">0</span>
+            <span style="font-size: 28px;">⭐</span>
+        </div>
+        
+        <div class="upgrade-card">
+            <div class="upgrade-info">
+                <h3>💪 Сила тапа</h3>
+                <p>Уровень: <span id="tap-level">1</span> | +<span id="tap-bonus">1</span> ⭐ за клик</p>
+            </div>
+            <button class="upgrade-btn" id="upgrade-tap" onclick="upgradeTap()">
+                <span id="tap-cost">100</span> ⭐
+            </button>
+        </div>
+        
+        <div class="upgrade-card">
+            <div class="upgrade-info">
+                <h3>⚡ Энергия</h3>
+                <p>Уровень: <span id="energy-level">1</span> | +<span id="energy-bonus">10</span> макс.</p>
+            </div>
+            <button class="upgrade-btn" id="upgrade-energy" onclick="upgradeEnergy()">
+                <span id="energy-cost">200</span> ⭐
+            </button>
+        </div>
+        
+        <div class="upgrade-card">
+            <div class="upgrade-info">
+                <h3>📈 Пассивный доход</h3>
+                <p>Уровень: <span id="passive-level">0</span> | +<span id="passive-bonus">1</span> ⭐/сек</p>
+            </div>
+            <button class="upgrade-btn" id="upgrade-passive" onclick="upgradePassive()">
+                <span id="passive-cost">500</span> ⭐
+            </button>
+        </div>
+    </div>
+    
+    <div id="page-rating" class="page">
+        <div class="header">
+            <h1>🌟Stellar Clicke🌟</h1>
+        </div>
+        
+        <div class="section-title">🏆 Таблица лидеров</div>
+        
+        <div id="leaderboard"></div>
+    </div>
+    
+    <div id="page-bonuses" class="page">
+        <div class="header">
+            <h1>🌟Stellar Clicke🌟</h1>
+        </div>
+        
+        <div class="section-title">🎁 Ежедневная награда</div>
+        
+        <div class="daily-grid" id="daily-rewards"></div>
+        
+        <div class="missions-section">
+            <div class="section-title">📋 Ежедневные миссии</div>
+            
+            <div class="mission-card">
+                <div class="mission-info">
+                    <h3>🔥 Прокачать силу тапа 5 раз</h3>
+                    <p>Награда: 100 ⭐</p>
+                    <div class="mission-progress" id="mission-1-progress">Прогресс: 0/5</div>
+                </div>
+                <button class="claim-btn" id="mission-1" onclick="claimMission(1)">Забрать</button>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-info">
+                    <h3>⚡ Прокачать силу тапа 5 раз</h3>
+                    <p>Награда: 150 ⭐</p>
+                    <div class="mission-progress" id="mission-2-progress">Прогресс: 0/5</div>
+                </div>
+                <button class="claim-btn" id="mission-2" onclick="claimMission(2)">Забрать</button>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-info">
+                    <h3>💫 Прокачать силу тапа 5 раз</h3>
+                    <p>Награда: 200 ⭐</p>
+                    <div class="mission-progress" id="mission-3-progress">Прогресс: 0/5</div>
+                </div>
+                <button class="claim-btn" id="mission-3" onclick="claimMission(3)">Забрать</button>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-info">
+                    <h3>🌟 Прокачать силу тапа 5 раз</h3>
+                    <p>Награда: 500 ⭐</p>
+                    <div class="mission-progress" id="mission-4-progress">Прогресс: 0/5</div>
+                </div>
+                <button class="claim-btn" id="mission-4" onclick="claimMission(4)">Забрать</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="page-profile" class="page">
+        <div class="header">
+            <h1>🌟Stellar Clicke🌟</h1>
+        </div>
+        
+        <div class="profile-header">
+            <div class="avatar" id="user-avatar">👤</div>
+            <div class="profile-name" id="user-name">Player</div>
+        </div>
+        
+        <div class="section-title">🏅 Достижения за баланс</div>
+        
+        <div class="achievements-grid">
+            <div class="achievement-item locked" id="ach-newbie">
+                <div class="achievement-icon">🌟</div>
+                <h4>Новичок</h4>
+                <p>1,000 ⭐</p>
+            </div>
+            <div class="achievement-item locked" id="ach-amateur">
+                <div class="achievement-icon">⭐⭐</div>
+                <h4>Любитель</h4>
+                <p>100,000 ⭐</p>
+            </div>
+            <div class="achievement-item locked" id="ach-pro">
+                <div class="achievement-icon">⭐⭐⭐</div>
+                <h4>Профессионал</h4>
+                <p>1,000,000 ⭐</p>
+            </div>
+        </div>
+        
+        <div class="section-title">🎯 Достижения за клики</div>
+        
+        <div class="achievements-grid">
+            <div class="achievement-item locked" id="ach-clicks-1000">
+                <div class="achievement-icon">👆</div>
+                <h4>Кликер</h4>
+                <p>1,000 кликов</p>
+            </div>
+            <div class="achievement-item locked" id="ach-clicks-10000">
+                <div class="achievement-icon">🖐️</div>
+                <h4>Тап-мастер</h4>
+                <p>10,000 кликов</p>
+            </div>
+            <div class="achievement-item locked" id="ach-clicks-50000">
+                <div class="achievement-icon">🙌</div>
+                <h4>Легенда</h4>
+                <p>50,000 кликов</p>
+            </div>
+        </div>
+        
+        <div class="section-title">📊 Статистика</div>
+        
+        <div class="stats-grid-profile">
+            <div class="stat-box">
+                <h4>Всего кликов</h4>
+                <p id="stat-total-clicks">0</p>
+            </div>
+            <div class="stat-box">
+                <h4>Кликов сегодня</h4>
+                <p id="stat-today-clicks">0</p>
+            </div>
+            <div class="stat-box">
+                <h4>Всего заработано</h4>
+                <p id="stat-total-earned">0 ⭐</p>
+            </div>
+            <div class="stat-box">
+                <h4>Заработано сегодня</h4>
+                <p id="stat-today-earned">0 ⭐</p>
+            </div>
+        </div>
+        
+        <div class="section-title">📜 История</div>
+        
+        <div class="history-list" id="history-list"></div>
+    </div>
+    
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="switchPage('home', this)">
+            <span>🏠</span>
+            <small>Главная</small>
+        </button>
+        <button class="nav-btn" onclick="switchPage('upgrades', this)">
+            <span>🚀</span>
+            <small>Улучшения</small>
+        </button>
+        <button class="nav-btn" onclick="switchPage('rating', this)">
+            <span>🏆</span>
+            <small>Рейтинг</small>
+        </button>
+        <button class="nav-btn" onclick="switchPage('bonuses', this)">
+            <span>🎁</span>
+            <small>Бонусы</small>
+        </button>
+        <button class="nav-btn" onclick="switchPage('profile', this)">
+            <span>👤</span>
+            <small>Профиль</small>
+        </button>
+    </nav>
+    
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 id="modal-title">Notification</h2>
+            <p id="modal-message">Message</p>
+            <button onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        const API_URL = "https://itkvantum.ru/";
+        
+        let gameState = {
+            balance: 0,
+            level_img:0,
+            energy: 100,
+            maxEnergy: 100,
+            tapPower: 1,
+            passiveIncome: 0,
+            totalClicks: 0,
+            todayClicks: 0,
+            totalEarned: 0,
+            todayEarned: 0,
+            lastLogin: Date.now(),
+            consecutiveDays: 1,
+            claimedDays: [],
+            missions: {
+                1: { completed: false, claimed: false, progress: 0, reward: 100 },
+                2: { completed: false, claimed: false, progress: 0, reward: 150 },
+                3: { completed: false, claimed: false, progress: 0, reward: 200 },
+                4: { completed: false, claimed: false, progress: 0, reward: 500 }
+            },
+            upgrades: {
+                tap: { level: 1, cost: 100 },
+                energy: { level: 1, cost: 200 },
+                passive: { level: 0, cost: 500 }
+            },
+            achievements: {
+                newbie: false,
+                amateur: false,
+                pro: false,
+                clicks1000: false,
+                clicks10000: false,
+                clicks50000: false
+            },
+            history: [],
+            x2Timer: Date.now(),
+            x2Active: false,
+            clickerStage: 0,
+            lastActive: Date.now()
+        };
+
+        function loadGame() {
+            const saved = localStorage.getItem('stellarClickeSave');
+            if (saved) {
+                const loaded = JSON.parse(saved);
+                gameState = { ...gameState, ...loaded };
+                
+                const now = Date.now();
+                const offlineTime = now - gameState.lastActive;
+                const energyRegen = Math.floor(offlineTime / 30000);
+                gameState.energy = Math.min(gameState.energy + energyRegen, gameState.maxEnergy);
+                
+                const lastDate = new Date(gameState.lastLogin).toDateString();
+                const today = new Date().toDateString();
+                if (lastDate !== today) {
+                    gameState.todayClicks = 0;
+                    gameState.todayEarned = 0;
+                    gameState.lastLogin = Date.now();
+                }
+            }
+            updateUI();
+            updateClickerAppearance();
+            updateMissionsUI();
+        }
+
+        function saveGame() {
+            gameState.lastActive = Date.now();
+            // localStorage.setItem('stellarClickeSave', JSON.stringify(gameState));
+        }
+
+        function switchPage(pageName, btn) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(`page-${pageName}`).classList.add('active');
+            btn.classList.add('active');
+            
+            if (pageName === 'rating') {
+                generateLeaderboard();
+            } else if (pageName === 'bonuses') {
+                generateDailyRewards();
+                updateMissionsUI();
+            } else if (pageName === 'profile') {
+                updateProfile();
+            }
+        }
+
+        function updateClickerAppearance() {
+            const clicker = document.getElementById('clicker');
+            clicker.className = 'clicker-button';
+            
+            if (gameState.totalClicks >= 1000000) {
+                clicker.classList.add('universe');
+                clicker.textContent = '🌌';
+            } else if (gameState.totalClicks >= 100000) {
+                clicker.classList.add('system');
+                clicker.textContent = '🪐';
+            } else if (gameState.totalClicks >= 10000) {
+                clicker.classList.add('planet');
+                clicker.textContent = '🪐';
+            } else {
+                clicker.textContent = '⭐';
+            }
+        }
+
+        document.getElementById('clicker').addEventListener('click', function(e) {
+            if (gameState.energy < 1) {
+                showModal('Нет энергии!', 'Энергия закончилась. Подождите немного...');
+                return;
+            }
+            
+            const multiplier = gameState.x2Active ? 2 : 1;
+            const earned = gameState.tapPower * multiplier;
+            
+            gameState.balance += earned;
+            gameState.energy -= 0.5;
+            gameState.totalClicks++;
+            gameState.todayClicks++;
+            gameState.totalEarned += earned;
+            gameState.todayEarned += earned;
+            
+            createFloatingStars(e);
+            
+            this.classList.remove('shake');
+            void this.offsetWidth;
+            this.classList.add('shake');
+            
+            checkAchievements();
+            updateClickerAppearance();
+            updateUI();
+            updateMissionsUI();
+            saveGame();
+            sendClickToServer();
+        });
+
+        function createFloatingStars(e) {
+            const container = document.querySelector('.clicker-container');
+            const rect = container.getBoundingClientRect();
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            for (let i = 0; i < 8; i++) {
+                const star = document.createElement('div');
+                star.className = 'small-star';
+                star.textContent = '⭐';
+                star.style.left = centerX + 'px';
+                star.style.top = centerY + 'px';
+                
+                const angle = (Math.PI * 2 * i) / 8;
+                const distance = 100 + Math.random() * 50;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                star.style.setProperty('--tx', tx + 'px');
+                star.style.setProperty('--ty', ty + 'px');
+                
+                container.appendChild(star);
+                
+                setTimeout(() => star.remove(), 1000);
+            }
+        }
+
+
+        async function sendClickToServer() {
+            const user = tg.initDataUnsafe?.user;
+            if (!user) return;
+
+            try {
+                const res = await fetch(`${API_URL}/api/click`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        telegram_id: user.id.toString(),
+                        clicks: 1
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.status === "success") {
+                    gameState.balance = data.new_balance;
+                    gameState.energy = data.energy;
+                    updateUI();
+                }
+            } catch (e) {
+                console.log("API error", e);
+            }
+        }
+        function upgradeTap() {
+            const cost = gameState.upgrades.tap.cost;
+            if (gameState.balance >= cost) {
+                gameState.balance -= cost;
+                gameState.tapPower++;
+                gameState.upgrades.tap.level++;
+                
+                for (let i = 1; i <= 4; i++) {
+                    if (!gameState.missions[i].completed) {
+                        gameState.missions[i].progress++;
+                        if (gameState.missions[i].progress >= 5) {
+                            gameState.missions[i].completed = true;
+                        }
+                    }
+                }
+                
+                if (gameState.upgrades.tap.level % 5 === 0) {
+                    gameState.upgrades.tap.cost *= 2;
+                }
+                
+                addToHistory(`Улучшена сила тапа до уровня ${gameState.upgrades.tap.level}`);
+                updateUI();
+                updateMissionsUI();
+                saveGame();
+            } else {
+                showModal('Недостаточно звёзд!', 'Вам нужно больше звёзд для этого улучшения.');
+            }
+            sendUpgrade("tap");
+        }
+
+        function upgradeEnergy() {
+            const cost = gameState.upgrades.energy.cost;
+            if (gameState.balance >= cost) {
+                gameState.balance -= cost;
+                gameState.maxEnergy += 10;
+                gameState.energy += 10;
+                gameState.upgrades.energy.level++;
+                
+                if (gameState.upgrades.energy.level % 5 === 0) {
+                    gameState.upgrades.energy.cost *= 2;
+                }
+                
+                addToHistory(`Улучшена энергия до уровня ${gameState.upgrades.energy.level}`);
+                updateUI();
+                saveGame();
+            } else {
+                showModal('Недостаточно звёзд!', 'Вам нужно больше звёзд для этого улучшения.');
+            }
+            sendUpgrade("tap");
+        }
+
+        async function sendUpgrade(type) {
+            const user = tg.initDataUnsafe?.user;
+
+            const res = await fetch(`${API_URL}/api/upgrade`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    telegram_id: user.id.toString(),
+                    upgrade_type: type
+                })
+            });
+
+            const data = await res.json();
+
+            if (data.status === "success") {
+                gameState.balance = data.new_balance;
+                updateUI();
+            }
+        }
+        function upgradePassive() {
+            const cost = gameState.upgrades.passive.cost;
+            if (gameState.balance >= cost) {
+                gameState.balance -= cost;
+                gameState.passiveIncome++;
+                gameState.upgrades.passive.level++;
+                
+                if (gameState.upgrades.passive.level % 5 === 0) {
+                    gameState.upgrades.passive.cost *= 2;
+                }
+                
+                addToHistory(`Улучшен пассивный доход до уровня ${gameState.upgrades.passive.level}`);
+                updateUI();
+                saveGame();
+            } else {
+                showModal('Недостаточно звёзд!', 'Вам нужно больше звёзд для этого улучшения.');
+            }
+        }
+
+        function checkAchievements() {
+            console.log('dfgdfg')
+            if (gameState.balance >= 1000 && !gameState.achievements.newbie) {
+                gameState.achievements.newbie = true;
+                showModal('🏅 Достижение!', 'Получено достижение: Новичок');
+                addToHistory('Получено достижение: Новичок');
+            } 
+           
+            if (gameState.balance >= 100000 && !gameState.achievements.amateur) {
+                gameState.achievements.amateur = true;
+                showModal('🏅 Достижение!', 'Получено достижение: Любитель');
+                addToHistory('Получено достижение: Любитель');
+            }
+            if (gameState.balance >= 1000000 && !gameState.achievements.pro) {
+                gameState.achievements.pro = true;
+                showModal('🏅 Достижение!', 'Получено достижение: Профессионал');
+                addToHistory('Получено достижение: Профессионал');
+            }
+            
+            if (gameState.totalClicks >= 1000 && !gameState.achievements.clicks1000) {
+                gameState.achievements.clicks1000 = true;
+                showModal('🎯 Достижение!', 'Получено достижение: Кликер (1000 кликов)');
+                addToHistory('Получено достижение: Кликер');
+            }
+            if (gameState.totalClicks >= 10000 && !gameState.achievements.clicks10000) {
+                gameState.achievements.clicks10000 = true;
+                showModal('🎯 Достижение!', 'Получено достижение: Тап-мастер (10000 кликов)');
+                addToHistory('Получено достижение: Тап-мастер');
+            }
+            if (gameState.totalClicks >= 50000 && !gameState.achievements.clicks50000) {
+                gameState.achievements.clicks50000 = true;
+                showModal('🎯 Достижение!', 'Получено достижение: Легенда (50000 кликов)');
+                addToHistory('Получено достижение: Легенда');
+            }
+        }
+        async function loadLeaderboardFromServer() {
+            const res = await fetch(`${API_URL}/api/leaderboard`);
+            const data = await res.json();
+
+            if (data.status === "success") {
+                console.log(data.leaderboard);
+                // можешь потом подставить в UI
+            }
+        }
+
+        function generateLeaderboard() {
+            loadLeaderboardFromServer();
+            return;
+            const leaderboard = document.getElementById('leaderboard');
+            leaderboard.innerHTML = '';
+            
+            const user = tg.initDataUnsafe?.user;
+            const currentUserName = user ? (user.first_name + (user.last_name ? ' ' + user.last_name : '')) : 'You';
+            
+            const mockData = [
+                { name: 'CosmicKing', stars: 5000000, lastActive: Date.now() - 3600000 },
+                { name: 'StarMaster', stars: 3000000, lastActive: Date.now() - 7200000 },
+                { name: 'GalaxyHunter', stars: 1500000, lastActive: Date.now() - 1800000 },
+                { name: 'NebulaRider', stars: 800000, lastActive: Date.now() - 86400000 },
+                { name: 'AstroNomad', stars: 500000, lastActive: Date.now() - 43200000 },
+                { name: 'SpaceExplorer', stars: 300000, lastActive: Date.now() - 10800000 },
+                { name: 'PlanetWalker', stars: 150000, lastActive: Date.now() - 21600000 },
+                { name: 'CometChaser', stars: 80000, lastActive: Date.now() - 5400000 },
+                { name: 'MoonDancer', stars: 40000, lastActive: Date.now() - 14400000 },
+                { name: currentUserName, stars: gameState.balance, lastActive: Date.now() }
+            ].sort((a, b) => b.stars - a.stars).slice(0, 10);
+            
+            mockData.forEach((player, index) => {
+                const item = document.createElement('div');
+                item.className = 'leaderboard-item';
+                if (index < 3) item.classList.add('top-3');
+                
+                let rankClass = '';
+                if (index === 0) rankClass = 'gold';
+                else if (index === 1) rankClass = 'silver';
+                else if (index === 2) rankClass = 'bronze';
+                
+                const isActive = (Date.now() - player.lastActive) < (7 * 24 * 60 * 60 * 1000);
+                const statusIcon = isActive ? '🟢' : '⚫';
+                
+                item.innerHTML = `
+                    <div class="rank ${rankClass}">#${index + 1}</div>
+                    <div class="username">${statusIcon} ${player.name}</div>
+                    <div class="user-stars">${player.stars.toLocaleString()} ⭐</div>
+                `;
+                leaderboard.appendChild(item);
+            });
+        }
+
+        function generateDailyRewards() {
+            const container = document.getElementById('daily-rewards');
+            container.innerHTML = '';
+            
+            for (let day = 1; day <= 10; day++) {
+                const reward = day * 100;
+                const item = document.createElement('div');
+                item.className = 'daily-item';
+                
+                if (gameState.claimedDays.includes(day)) {
+                    item.classList.add('claimed');
+                } else if (day === gameState.consecutiveDays) {
+                    item.classList.add('current');
+                }
+                
+                item.innerHTML = `
+                    <h4>${day} день</h4>
+                    <p>${reward} ⭐</p>
+                `;
+                
+                if (!gameState.claimedDays.includes(day) && day === gameState.consecutiveDays) {
+                    item.onclick = () => claimDailyReward(day, reward);
+                }
+                
+                container.appendChild(item);
+            }
+        }
+
+        function claimDailyReward(day, reward) {
+            gameState.balance += reward;
+            gameState.claimedDays.push(day);
+            gameState.consecutiveDays++;
+            addToHistory(`Получена ежедневная награда: ${reward} ⭐`);
+            showModal('🎁 Награда получена!', `Вы получили ${reward} звёзд!`);
+            updateUI();
+            saveGame();
+            generateDailyRewards();
+        }
+
+        function updateMissionsUI() {
+            for (let i = 1; i <= 4; i++) {
+                const mission = gameState.missions[i];
+                const progressEl = document.getElementById(`mission-${i}-progress`);
+                const btn = document.getElementById(`mission-${i}`);
+                
+                if (progressEl) {
+                    progressEl.textContent = `Прогресс: ${Math.min(mission.progress, 5)}/5`;
+                }
+                
+                if (btn) {
+                    if (mission.claimed) {
+                        btn.disabled = true;
+                        btn.textContent = '✓';
+                    } else if (mission.completed) {
+                        btn.disabled = false;
+                        btn.textContent = 'Забрать';
+                    } else {
+                        btn.disabled = true;
+                        btn.textContent = '...';
+                    }
+                }
+            }
+        }
+
+        function claimMission(missionId) {
+            const mission = gameState.missions[missionId];
+            if (mission.completed && !mission.claimed) {
+                gameState.balance += mission.reward;
+                mission.claimed = true;
+                addToHistory(`Выполнена миссия ${missionId}: ${mission.reward} ⭐`);
+                showModal('✅ Миссия выполнена!', `Вы получили ${mission.reward} звёзд!`);
+                updateUI();
+                updateMissionsUI();
+                saveGame();
+            }
+        }
+
+        function updateUI() {
+            document.getElementById('balance').textContent = Math.floor(gameState.balance).toLocaleString();
+            document.getElementById('balance-upgrades').textContent = Math.floor(gameState.balance).toLocaleString();
+            
+            document.getElementById('energy').textContent = Math.floor(gameState.energy);
+            document.getElementById('max-energy').textContent = gameState.maxEnergy;
+            document.getElementById('energy-fill').style.width = `${(gameState.energy / gameState.maxEnergy) * 100}%`;
+            
+            document.getElementById('tap-power').textContent = gameState.tapPower;
+            document.getElementById('passive-income').textContent = `${gameState.passiveIncome}/s`;
+            
+            document.getElementById('tap-level').textContent = gameState.upgrades.tap.level;
+            document.getElementById('tap-bonus').textContent = gameState.tapPower;
+            document.getElementById('tap-cost').textContent = gameState.upgrades.tap.cost;
+            document.getElementById('upgrade-tap').disabled = gameState.balance < gameState.upgrades.tap.cost;
+            
+            document.getElementById('energy-level').textContent = gameState.upgrades.energy.level;
+            document.getElementById('energy-bonus').textContent = (gameState.maxEnergy - 100);
+            document.getElementById('energy-cost').textContent = gameState.upgrades.energy.cost;
+            document.getElementById('upgrade-energy').disabled = gameState.balance < gameState.upgrades.energy.cost;
+            
+            document.getElementById('passive-level').textContent = gameState.upgrades.passive.level;
+            document.getElementById('passive-bonus').textContent = gameState.passiveIncome;
+            document.getElementById('passive-cost').textContent = gameState.upgrades.passive.cost;
+            document.getElementById('upgrade-passive').disabled = gameState.balance < gameState.upgrades.passive.cost;
+        }
+
+        function updateProfile() {
+            const user = tg.initDataUnsafe?.user;
+            if (user) {
+                document.getElementById('user-name').textContent = user.first_name + (user.last_name ? ' ' + user.last_name : '');
+                if (user.photo_url) {
+                    document.getElementById('user-avatar').style.backgroundImage = `url(${user.photo_url})`;
+                    document.getElementById('user-avatar').style.backgroundSize = 'cover';
+                    document.getElementById('user-avatar').textContent = '';
+                }
+            }
+            
+            document.getElementById('stat-total-clicks').textContent = gameState.totalClicks.toLocaleString();
+            document.getElementById('stat-today-clicks').textContent = gameState.todayClicks.toLocaleString();
+            document.getElementById('stat-total-earned').textContent = `${gameState.totalEarned.toLocaleString()} ⭐`;
+            document.getElementById('stat-today-earned').textContent = `${gameState.todayEarned.toLocaleString()} ⭐`;
+            
+            if (gameState.achievements.newbie) {
+                document.getElementById('ach-newbie').classList.remove('locked');
+                document.getElementById('ach-newbie').classList.add('unlocked');
+            }
+            if (gameState.achievements.amateur) {
+                document.getElementById('ach-amateur').classList.remove('locked');
+                document.getElementById('ach-amateur').classList.add('unlocked');
+            }
+            if (gameState.achievements.pro) {
+                document.getElementById('ach-pro').classList.remove('locked');
+                document.getElementById('ach-pro').classList.add('unlocked');
+            }
+            
+            if (gameState.achievements.clicks1000) {
+                document.getElementById('ach-clicks-1000').classList.remove('locked');
+                document.getElementById('ach-clicks-1000').classList.add('unlocked');
+            }
+            if (gameState.achievements.clicks10000) {
+                document.getElementById('ach-clicks-10000').classList.remove('locked');
+                document.getElementById('ach-clicks-10000').classList.add('unlocked');
+            }
+            if (gameState.achievements.clicks50000) {
+                document.getElementById('ach-clicks-50000').classList.remove('locked');
+                document.getElementById('ach-clicks-50000').classList.add('unlocked');
+            }
+            
+            const historyList = document.getElementById('history-list');
+            historyList.innerHTML = '';
+            gameState.history.slice(-10).reverse().forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'history-item';
+                div.textContent = item;
+                historyList.appendChild(div);
+            });
+        }
+
+        function addToHistory(message) {
+            const timestamp = new Date().toLocaleString();
+            gameState.history.push(`[${timestamp}] ${message}`);
+            if (gameState.history.length > 50) {
+                gameState.history.shift();
+            }
+        }
+
+        function showModal(title, message) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        setInterval(() => {
+            if (gameState.energy < gameState.maxEnergy) {
+                gameState.energy = Math.min(gameState.energy + 1, gameState.maxEnergy);
+                updateUI();
+                saveGame();
+            }
+        }, 30000);
+
+        setInterval(()=>{
+            if (gameState.balance >= 100 && gameState.level_img < 1){
+                gameState.level_img+=1;
+                console.log(gameState.balance );
+                img_div = document.getElementById('clicker_imgs');
+                img_div.innerHTML = `<img src='images/image.jpg' >`;
+            }
+        }, 1000);
+
+
+        setInterval(() => {
+            if (gameState.passiveIncome > 0) {
+                gameState.balance += gameState.passiveIncome;
+                gameState.totalEarned += gameState.passiveIncome;
+                gameState.todayEarned += gameState.passiveIncome;
+                updateUI();
+                saveGame();
+            }
+        }, 1000);
+
+        setInterval(() => {
+            const now = Date.now();
+            const timeSinceLast = now - gameState.x2Timer;
+            const cycleDuration = 10 * 60 * 1000;
+            const x2Duration = 1 * 60 * 1000;
+            
+            const cyclePosition = timeSinceLast % cycleDuration;
+            
+            if (cyclePosition < x2Duration) {
+                gameState.x2Active = true;
+                document.getElementById('x2-timer').classList.add('active');
+                document.getElementById('x2-timer').querySelector('h3').textContent = '🚀 x2 АКТИВНО!';
+                
+                const remainingX2 = x2Duration - cyclePosition;
+                const seconds = Math.floor(remainingX2 / 1000);
+                document.getElementById('x2-timer').querySelector('p').textContent = 
+                    `Осталось: ${seconds} сек`;
+            } else {
+                
+                gameState.x2Active = false;
+                document.getElementById('x2-timer').classList.remove('active');
+                
+                const timeUntilNext = cycleDuration - cyclePosition;
+                const minutes = Math.floor(timeUntilNext / 60000);
+                const seconds = Math.floor((timeUntilNext % 60000) / 1000);
+                
+                document.getElementById('x2-countdown').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                // document.getElementById('x2-timer').querySelector('h3').textContent = 
+                //     `🚀 x2 через:${document.getElementById('x2-countdown').textContent}`;
+                document.getElementById('x2-timer').querySelector('p').textContent = 
+                    'Длительность: 1 минута';
+            }
+        }, 1000);
+
+        async function loadGameFromServer() {
+            const user = tg.initDataUnsafe?.user;
+
+            if (!user) return;
+
+            const res = await fetch(`${API_URL}/api/user/init`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    telegram_id: user.id.toString(),
+                    username: user.username
+                })
+            });
+
+            const data = await res.json();
+
+            if (data.status === "success") {
+                gameState = {
+                    ...gameState,
+                    ...data.user
+                };
+                updateUI();
+            }
+        }
+        loadGameFromServer();
+    </script>
+</body>
+</html>
